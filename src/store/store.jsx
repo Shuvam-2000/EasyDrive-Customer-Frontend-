@@ -1,5 +1,6 @@
 import { combineReducers, configureStore } from "@reduxjs/toolkit";
 import customerSlice from "./customerSlice.jsx"
+import carSlice from "./carSlice.jsx"
 import {
   persistStore,
   persistReducer,
@@ -20,7 +21,8 @@ const persistConfig = {
 
 const rootReducer = combineReducers({
     // slices here
-    customer: customerSlice
+    customer: customerSlice,
+    car: carSlice
 })
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);

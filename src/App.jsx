@@ -5,7 +5,11 @@ import Navbar from "./components/customer/Navbar";
 import Footer from "./components/customer/Footer";
 import Login from "./components/auth/Login";
 import SignUp from "./components/auth/SignUp";
+import Browse from "./components/customer/Browse";
 import "./index.css"
+import AllCars from "./components/customer/AllCars";
+import CarDetail from "./components/customer/CarDetail";
+import ProtectedRoute from "./components/auth/ProtectedRoute";
 
 function App() {
 
@@ -18,8 +22,18 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<SignUp />} />
+          <Route path="/browse" element={<Browse />} />
+          <Route path="/allcars" element={<AllCars />} />
+          <Route
+            path="/car/:id"
+            element={
+              <ProtectedRoute>
+                <CarDetail />
+              </ProtectedRoute>
+            }
+          />
         </Routes>
-        {/* <Footer /> */}
+        <Footer />
       </BrowserRouter>
     </div>
   )
