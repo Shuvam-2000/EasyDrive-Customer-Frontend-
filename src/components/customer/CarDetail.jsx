@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { setSingleCar } from "../../store/carSlice";
 import toast from "react-hot-toast";
 import axios from "../../utils/axios";
+import RentCar from "./RentCar";
 import {
   Car,
   Fuel,
@@ -102,35 +103,72 @@ const CarDetail = () => {
 
           {/* Car Info */}
           <div className="grid grid-cols-2 gap-4 mt-4">
-            <InfoItem icon={<Calendar size={18} />} label="Year" value={singleCar.yearOfPurchase} />
-            <InfoItem icon={<Car size={18} />} label="Type" value={singleCar.type} />
-            <InfoItem icon={<Fuel size={18} />} label="Fuel" value={singleCar.fuelType} />
-            <InfoItem icon={<Gauge size={18} />} label="Transmission" value={singleCar.transmission} />
-            <InfoItem icon={<Users size={18} />} label="Seats" value={`${singleCar.seats} Seater`} />
-            <InfoItem icon={<Key size={18} />} label="Reg. No" value={singleCar.registrationNumber} />
-            <InfoItem icon={<MapPin size={18} />} label="Location" value={singleCar.location} />
-            <InfoItem icon={<Car size={18} />} label="Status" value={singleCar.avaliable} />
+            <InfoItem
+              icon={<Calendar size={18} />}
+              label="Year"
+              value={singleCar.yearOfPurchase}
+            />
+            <InfoItem
+              icon={<Car size={18} />}
+              label="Type"
+              value={singleCar.type}
+            />
+            <InfoItem
+              icon={<Fuel size={18} />}
+              label="Fuel"
+              value={singleCar.fuelType}
+            />
+            <InfoItem
+              icon={<Gauge size={18} />}
+              label="Transmission"
+              value={singleCar.transmission}
+            />
+            <InfoItem
+              icon={<Users size={18} />}
+              label="Seats"
+              value={`${singleCar.seats} Seater`}
+            />
+            <InfoItem
+              icon={<Key size={18} />}
+              label="Reg. No"
+              value={singleCar.registrationNumber}
+            />
+            <InfoItem
+              icon={<MapPin size={18} />}
+              label="Location"
+              value={singleCar.location}
+            />
+            <InfoItem
+              icon={<Car size={18} />}
+              label="Status"
+              value={singleCar.avaliable}
+            />
           </div>
 
           {/* Price & Book */}
-          <div className="flex items-center justify-between mt-6">
-            <p className="text-2xl font-bold flex items-center gap-1">
-              <IndianRupee className="w-6 h-6" />
-              {singleCar.pricePerDay} /day
-            </p>
+          <div className="flex items-center justify-start mt-6 gap-x-16">
+            {/* Price */}
+            <div className="flex items-baseline gap-1 font-bold text-gray-900">
+              <IndianRupee className="w-5 h-5" />
+              <span className="text-2xl">{singleCar.pricePerDay}</span>
+              <span className="text-sm font-medium text-gray-600">/day</span>
+            </div>
+
             {/* Availability & Booking */}
             {singleCar.avaliable === "Avaliable" ? (
-            <button className="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700 transition">
-              Book Now
-            </button>
-          ) : (
-            <button
-              disabled
-              className="bg-gray-400 text-white px-5 py-2 rounded-lg cursor-not-allowed"
-            >
-              Unavailable
-            </button>
-          )}
+              <RentCar
+                className="gap-4"
+                carId={singleCar._id}
+                pricePerDay={singleCar.pricePerDay}
+              />
+            ) : (
+              <button
+                disabled
+                className="bg-gray-400 text-white px-5 py-2 rounded-lg cursor-not-allowed"
+              >
+                Unavailable
+              </button>
+            )}
           </div>
         </div>
       </div>

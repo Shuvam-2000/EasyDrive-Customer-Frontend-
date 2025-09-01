@@ -6,10 +6,11 @@ import Footer from "./components/customer/Footer";
 import Login from "./components/auth/Login";
 import SignUp from "./components/auth/SignUp";
 import Browse from "./components/customer/Browse";
-import "./index.css"
 import AllCars from "./components/customer/AllCars";
 import CarDetail from "./components/customer/CarDetail";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
+import Bookings from "./components/customer/Bookings";
+import "./index.css"
 
 function App() {
 
@@ -29,6 +30,14 @@ function App() {
             element={
               <ProtectedRoute>
                 <CarDetail />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/bookings"
+            element={
+              <ProtectedRoute>
+                <Bookings />
               </ProtectedRoute>
             }
           />
